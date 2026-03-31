@@ -146,6 +146,7 @@ app.post('/api/admin/outfits', requireAuth, (req, res) => {
   const outfit = {
     id: uuidv4(),
     name: req.body.name || 'Untitled',
+    description: req.body.description || '',
     image: req.body.image || '',
     status: 'active',
     createdAt: new Date().toISOString(),
@@ -173,6 +174,7 @@ app.put('/api/admin/outfits/:id', requireAuth, (req, res) => {
 
   const outfit = data.outfits[idx];
   if (req.body.name !== undefined) outfit.name = req.body.name;
+  if (req.body.description !== undefined) outfit.description = req.body.description;
   if (req.body.image !== undefined) outfit.image = req.body.image;
   if (req.body.products !== undefined) {
     outfit.products = req.body.products.map(p => ({

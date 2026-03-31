@@ -82,7 +82,12 @@ body {
   background: var(--surface);
   border-radius: var(--radius);
   overflow: hidden;
+  cursor: pointer;
   transition: transform 0.2s ease;
+}
+
+.outfit-card:active {
+  transform: scale(0.97);
 }
 
 .outfit-image-wrap {
@@ -96,9 +101,6 @@ body {
   position: absolute;
   inset: 0;
   background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .outfit-image {
@@ -128,118 +130,170 @@ body {
   letter-spacing: -0.01em;
 }
 
-/* ── See Items Button ── */
-.btn-see-items {
-  display: block;
+/* ── Modal ── */
+.modal[hidden] { display: none; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+}
+
+.modal-scroll {
   width: 100%;
-  padding: 10px;
-  border: none;
-  background: var(--gradient-btn);
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
+  max-width: 560px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
-.btn-see-items:hover {
-  opacity: 0.9;
-}
-
-.btn-see-items:active {
-  opacity: 0.8;
-}
-
-.outfit-card.expanded .btn-see-items {
-  background: linear-gradient(135deg, #444, #333);
-}
-
-.outfit-card.expanded .btn-see-items::after {
-  content: " \2715";
-}
-
-/* ── Products Section (expand/collapse) ── */
-.products-section {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.35s ease;
-}
-
-.outfit-card.expanded .products-section {
-  grid-template-rows: 1fr;
-}
-
-.products-list {
-  overflow: hidden;
+.modal-body {
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  background: rgba(255, 255, 255, 0.04);
+  min-height: 100%;
+  background: var(--bg);
 }
 
-/* ── Product Item ── */
-.product-item {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 10px;
-  padding: 10px;
-  background: var(--surface);
-}
-
-.product-image-wrap {
-  grid-row: 1 / -1;
-  width: 64px;
-  height: 64px;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #1a1a1a;
-}
-
-.product-placeholder {
+/* Row 1: Image + close */
+.modal-image-wrap {
+  position: relative;
   width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, #2d1b4e, #1a1a2e);
+  aspect-ratio: 3 / 4;
+  background: #1a1a1a;
+  flex-shrink: 0;
 }
 
-.product-image {
+.modal-image-placeholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+}
+
+.modal-image {
+  position: relative;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.product-image[src=""] {
+.modal-image[src=""] {
   display: none;
 }
 
-.product-name {
-  font-size: 0.78rem;
-  font-weight: 500;
-  align-self: end;
-  padding-bottom: 2px;
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s;
+  z-index: 1;
 }
 
-/* ── TikTok Button ── */
-.btn-tiktok {
-  display: inline-block;
-  align-self: start;
-  padding: 5px 10px;
-  border-radius: 6px;
+.modal-close:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* Row 2: Name + description */
+.modal-info {
+  padding: 20px 16px 16px;
+}
+
+.modal-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.modal-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.modal-desc:empty {
+  display: none;
+}
+
+/* Row 3: Product list */
+.modal-products {
+  padding: 0 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-product {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  background: var(--surface);
+  border-radius: 10px;
+}
+
+.modal-product-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2d1b4e, #1a1a2e);
+  flex-shrink: 0;
+}
+
+.modal-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-product-thumb img[src=""] {
+  display: none;
+}
+
+.modal-product-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-checkout {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 8px;
   background: var(--gradient-tiktok);
   color: #000;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-decoration: none;
+  white-space: nowrap;
   transition: opacity 0.2s ease;
-  width: fit-content;
+  flex-shrink: 0;
 }
 
-.btn-tiktok:hover {
+.btn-checkout:hover {
   opacity: 0.85;
 }
 
@@ -280,28 +334,23 @@ body {
     font-size: 1rem;
   }
 
-  .btn-see-items {
-    padding: 12px;
-    font-size: 0.85rem;
+  .modal-product-thumb {
+    width: 64px;
+    height: 64px;
   }
 
-  .product-image-wrap {
-    width: 80px;
-    height: 80px;
-  }
-
-  .product-item {
-    grid-template-columns: 80px 1fr;
+  .modal-product {
+    grid-template-columns: 64px 1fr auto;
     padding: 12px;
   }
 
-  .product-name {
-    font-size: 0.85rem;
+  .modal-product-name {
+    font-size: 0.9rem;
   }
 
-  .btn-tiktok {
-    font-size: 0.7rem;
-    padding: 6px 12px;
+  .btn-checkout {
+    font-size: 0.75rem;
+    padding: 9px 18px;
   }
 }
 

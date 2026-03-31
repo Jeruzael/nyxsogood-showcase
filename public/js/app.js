@@ -1,6 +1,12 @@
 const grid = document.getElementById('grid');
 const cardTemplate = document.getElementById('outfit-card-template');
-const productTemplate = document.getElementById('product-item-template');
+const modal = document.getElementById('outfit-modal');
+const modalImage = document.getElementById('modal-image');
+const modalName = document.getElementById('modal-name');
+const modalDesc = document.getElementById('modal-desc');
+const modalProducts = document.getElementById('modal-products');
+
+let outfitsData = [];
 
 async function init() {
   grid.classList.add('loading');
@@ -16,7 +22,8 @@ async function init() {
       return;
     }
 
-    renderOutfits(data.outfits);
+    outfitsData = data.outfits;
+    renderGrid(outfitsData);
   } catch (err) {
     grid.classList.remove('loading');
     grid.classList.add('empty');
@@ -24,7 +31,7 @@ async function init() {
   }
 }
 
-function renderOutfits(outfits) {
+function renderGrid(outfits) {
   const fragment = document.createDocumentFragment();
 
   for (const outfit of outfits) {
@@ -40,50 +47,72 @@ function renderOutfits(outfits) {
     }
 
     card.querySelector('.outfit-name').textContent = outfit.name;
-
-    const productsList = card.querySelector('.products-list');
-    for (const product of outfit.products) {
-      const item = productTemplate.content.cloneNode(true);
-
-      const pImg = item.querySelector('.product-image');
-      if (product.image) {
-        pImg.src = product.image;
-        pImg.alt = product.name;
-      }
-
-      item.querySelector('.product-name').textContent = product.name;
-      item.querySelector('.btn-tiktok').href = product.tiktokUrl;
-
-      productsList.appendChild(item);
-    }
-
     fragment.appendChild(card);
   }
 
   grid.appendChild(fragment);
 }
 
-// Event delegation for expand/collapse
+// Open modal when tapping a card
 grid.addEventListener('click', (e) => {
-  const btn = e.target.closest('.btn-see-items');
-  if (!btn) return;
+  const card = e.target.closest('.outfit-card');
+  if (!card) return;
 
-  const card = btn.closest('.outfit-card');
-
-  // Close any other expanded card
-  const currentExpanded = grid.querySelector('.outfit-card.expanded');
-  if (currentExpanded && currentExpanded !== card) {
-    currentExpanded.classList.remove('expanded');
-  }
-
-  card.classList.toggle('expanded');
+  const outfit = outfitsData.find(o => o.id === card.dataset.id);
+  if (outfit) openModal(outfit);
 });
 
-// Handle broken images gracefully
+function openModal(outfit) {
+  modalImage.src = outfit.image || '';
+  modalImage.alt = outfit.name;
+  modalName.textContent = outfit.name;
+  modalDesc.textContent = outfit.description || '';
+
+  modalProducts.innerHTML = outfit.products.map(p => `
+    <div class="modal-product">
+      <div class="modal-product-thumb">
+        <img src="${p.image || ''}" alt="${esc(p.name)}" loading="lazy">
+      </div>
+      <span class="modal-product-name">${esc(p.name)}</span>
+      <a class="btn-checkout" href="${esc(p.tiktokUrl)}" target="_blank" rel="noopener">Checkout</a>
+    </div>
+  `).join('');
+
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modal.hidden = true;
+  document.body.style.overflow = '';
+}
+
+// Close button
+document.getElementById('modal-close').addEventListener('click', closeModal);
+
+// Close on backdrop click (outside modal-body)
+modal.addEventListener('click', (e) => {
+  if (e.target === modal || e.target.classList.contains('modal-scroll')) {
+    closeModal();
+  }
+});
+
+// Close on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !modal.hidden) closeModal();
+});
+
+// Handle broken images
 document.addEventListener('error', (e) => {
   if (e.target.tagName === 'IMG') {
     e.target.style.display = 'none';
   }
 }, true);
+
+function esc(str) {
+  const d = document.createElement('div');
+  d.textContent = str || '';
+  return d.innerHTML;
+}
 
 init();

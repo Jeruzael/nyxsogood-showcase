@@ -337,7 +337,19 @@ body { min-height: 100dvh; }
   font-size: 0.9rem;
 }
 
-.field input:focus {
+.field textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
   outline: none;
   border-color: var(--accent-pink);
 }

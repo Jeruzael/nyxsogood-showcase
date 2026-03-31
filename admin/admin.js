@@ -87,6 +87,7 @@ function openModal(title, outfit = null) {
   editingId = outfit?.id || null;
   modalTitle.textContent = title;
   document.getElementById('f-name').value = outfit?.name || '';
+  document.getElementById('f-description').value = outfit?.description || '';
   document.getElementById('f-image-url').value = outfit?.image || '';
 
   const preview = document.getElementById('f-image-preview');
@@ -200,6 +201,7 @@ outfitForm.addEventListener('submit', async (e) => {
 
   const body = {
     name: document.getElementById('f-name').value,
+    description: document.getElementById('f-description').value,
     image: document.getElementById('f-image-url').value,
     products
   };
