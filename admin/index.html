@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nyxsogood admin</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- Admin Dashboard -->
+  <div id="dashboard" class="screen">
+    <header class="admin-header">
+      <h1 class="brand-sm">nyxsogood <span class="muted">admin</span></h1>
+      <button id="btn-logout" class="btn-ghost">Logout</button>
+    </header>
+
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab active" data-filter="active">Active</button>
+        <button class="tab" data-filter="archived">Archived</button>
+        <button class="tab" data-filter="all">All</button>
+      </div>
+      <button id="btn-add" class="btn-primary">+ Add Outfit</button>
+    </div>
+
+    <div id="outfit-list" class="outfit-list"></div>
+  </div>
+
+  <!-- Outfit Form Modal -->
+  <div id="outfit-modal" class="modal" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">Add Outfit</h2>
+        <button id="btn-close-modal" class="btn-icon">&times;</button>
+      </div>
+
+      <form id="outfit-form">
+        <label class="field">
+          <span>Outfit Name</span>
+          <input type="text" id="f-name" required placeholder="e.g. Summer Vibes">
+        </label>
+
+        <label class="field">
+          <span>Outfit Image</span>
+          <div class="upload-area" id="outfit-upload">
+            <img id="f-image-preview" class="upload-preview" hidden>
+            <span class="upload-text">Click or drag to upload</span>
+            <input type="file" id="f-image-file" accept="image/*" class="file-input">
+          </div>
+          <input type="hidden" id="f-image-url">
+        </label>
+
+        <div class="field">
+          <span>Products</span>
+          <div id="products-container"></div>
+          <button type="button" id="btn-add-product" class="btn-secondary">+ Add Product</button>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="btn-cancel" class="btn-ghost">Cancel</button>
+          <button type="submit" class="btn-primary">Save Outfit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Row Template -->
+  <template id="product-row-template">
+    <div class="product-row">
+      <div class="product-row-top">
+        <div class="product-upload-area">
+          <img class="product-preview" hidden>
+          <span class="upload-text-sm">Upload</span>
+          <input type="file" accept="image/*" class="file-input product-file">
+          <input type="hidden" class="product-image-url">
+        </div>
+        <div class="product-fields">
+          <input type="text" class="product-name" placeholder="Product name" required>
+          <input type="url" class="product-tiktok" placeholder="TikTok affiliate URL">
+        </div>
+        <button type="button" class="btn-icon btn-remove-product">&times;</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

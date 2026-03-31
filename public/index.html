@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nyxsogood showcase</title>
+  <meta name="description" content="Nyx's outfit closet — tap to shop on TikTok">
+  <meta property="og:title" content="nyxsogood showcase">
+  <meta property="og:description" content="Nyx's outfit closet — tap to shop on TikTok">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nyxsogood.exorex.org">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="brand">nyxsogood</h1>
+    <span class="tagline">showcase</span>
+  </header>
+
+  <main id="grid" class="outfit-grid"></main>
+
+  <template id="outfit-card-template">
+    <article class="outfit-card">
+      <div class="outfit-image-wrap">
+        <div class="outfit-placeholder"></div>
+        <img class="outfit-image" alt="" loading="lazy" width="400" height="533">
+        <div class="outfit-overlay">
+          <h2 class="outfit-name"></h2>
+        </div>
+      </div>
+      <button class="btn-see-items" type="button">See Items</button>
+      <div class="products-section">
+        <div class="products-list"></div>
+      </div>
+    </article>
+  </template>
+
+  <template id="product-item-template">
+    <div class="product-item">
+      <div class="product-image-wrap">
+        <div class="product-placeholder"></div>
+        <img class="product-image" alt="" loading="lazy" width="200" height="200">
+      </div>
+      <span class="product-name"></span>
+      <a class="btn-tiktok" href="#" target="_blank" rel="noopener">Check on TikTok</a>
+    </div>
+  </template>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

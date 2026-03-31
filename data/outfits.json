@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "nyxsogood showcase",
+    "description": "Nyx's outfit closet — tap to shop on TikTok"
+  },
+  "outfits": [
+    {
+      "id": "midnight-glam",
+      "name": "Midnight Glam",
+      "image": "/images/outfits/midnight-glam.jpg",
+      "products": [
+        {
+          "name": "Sequin Mini Dress",
+          "image": "/images/products/sequin-mini-dress.jpg",
+          "tiktokUrl": "https://www.tiktok.com/view/product/placeholder1"
+        },
+        {
+          "name": "Strappy Heels",
+          "image": "/images/products/strappy-heels.jpg",
+          "tiktokUrl": "https://www.tiktok.com/view/product/placeholder2"
+        }
+      ]
+    },
+    {
+      "id": "summer-vibes",
+      "name": "Summer Vibes",
+      "image": "/images/outfits/summer-vibes.jpg",
+      "products": [
+        {
+          "name": "Floral Crop Top",
+          "image": "/images/products/floral-crop-top.jpg",
+          "tiktokUrl": "https://www.tiktok.com/view/product/placeholder3"
+        },
+        {
+          "name": "High-Waist Shorts",
+          "image": "/images/products/high-waist-shorts.jpg",
+          "tiktokUrl": "https://www.tiktok.com/view/product/placeholder4"
+        },
+        {
+          "name": "Platform Sandals",
+          "image": "/images/products/platform-sandals.jpg",
+          "tiktokUrl": "https://www.tiktok.com/view/product/placeholder5"
+        }
+      ]
+    },
+    {
+      "id": "street-edge",
+      "name": "Street Edge",
+      "image": "/images/outfits/street-edge.jpg",
+      "products": [
+        {
+          "name": "Oversized Graphic Tee",
+          "image": "/images/products/oversized-graphic-tee.jpg",
+          "tiktokUrl": "https://www.tiktok.com/view/product/placeholder6"
+        },
+        {
+          "name": "Cargo Pants",
+          "image": "/images/products/cargo-pants.jpg",
+          "tiktokUrl": "https://www.tiktok.com/view/product/placeholder7"
+        }
+      ]
+    },
+    {
+      "id": "cozy-chic",
+      "name": "Cozy Chic",
+      "image": "/images/outfits/cozy-chic.jpg",
+      "products": [
+        {
+          "name": "Knit Sweater Dress",
+          "image": "/images/products/knit-sweater-dress.jpg",
+          "tiktokUrl": "https://www.tiktok.com/view/product/placeholder8"
+        },
+        {
+          "name": "Knee-High Boots",
+          "image": "/images/products/knee-high-boots.jpg",
+          "tiktokUrl": "https://www.tiktok.com/view/product/placeholder9"
+        },
+        {
+          "name": "Mini Crossbody Bag",
+          "image": "/images/products/mini-crossbody-bag.jpg",
+          "tiktokUrl": "https://www.tiktok.com/view/product/placeholder10"
+        }
+      ]
+    }
+  ]
+}

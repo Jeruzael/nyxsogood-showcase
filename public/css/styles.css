@@ -1,0 +1,312 @@
+/* ── Reset & Variables ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #151515;
+  --text: #f0f0f0;
+  --text-muted: #888;
+  --accent-pink: #fe2c55;
+  --accent-cyan: #25f4ee;
+  --radius: 12px;
+  --gap: 10px;
+  --header-h: 56px;
+
+  --gradient-btn: linear-gradient(135deg, var(--accent-pink), #ff6b6b);
+  --gradient-tiktok: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink));
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100dvh;
+  padding-top: var(--header-h);
+}
+
+/* ── Header ── */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: var(--gradient-tiktok);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── Grid ── */
+.outfit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+  padding: var(--gap);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Outfit Card ── */
+.outfit-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.outfit-image-wrap {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.outfit-placeholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.outfit-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.outfit-image[src=""] {
+  display: none;
+}
+
+.outfit-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px 12px 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.outfit-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ── See Items Button ── */
+.btn-see-items {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: var(--gradient-btn);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-see-items:hover {
+  opacity: 0.9;
+}
+
+.btn-see-items:active {
+  opacity: 0.8;
+}
+
+.outfit-card.expanded .btn-see-items {
+  background: linear-gradient(135deg, #444, #333);
+}
+
+.outfit-card.expanded .btn-see-items::after {
+  content: " \2715";
+}
+
+/* ── Products Section (expand/collapse) ── */
+.products-section {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.outfit-card.expanded .products-section {
+  grid-template-rows: 1fr;
+}
+
+.products-list {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ── Product Item ── */
+.product-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  padding: 10px;
+  background: var(--surface);
+}
+
+.product-image-wrap {
+  grid-row: 1 / -1;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.product-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2d1b4e, #1a1a2e);
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-image[src=""] {
+  display: none;
+}
+
+.product-name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  align-self: end;
+  padding-bottom: 2px;
+}
+
+/* ── TikTok Button ── */
+.btn-tiktok {
+  display: inline-block;
+  align-self: start;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--gradient-tiktok);
+  color: #000;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+  width: fit-content;
+}
+
+.btn-tiktok:hover {
+  opacity: 0.85;
+}
+
+/* ── Loading State ── */
+.outfit-grid.loading {
+  display: flex;
+  justify-content: center;
+  padding: 80px 20px;
+}
+
+.outfit-grid.loading::after {
+  content: "Loading...";
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ── Empty State ── */
+.outfit-grid.empty::after {
+  content: "No outfits yet";
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ── Responsive ── */
+@media (min-width: 768px) {
+  :root {
+    --gap: 16px;
+  }
+
+  .outfit-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .outfit-name {
+    font-size: 1rem;
+  }
+
+  .btn-see-items {
+    padding: 12px;
+    font-size: 0.85rem;
+  }
+
+  .product-image-wrap {
+    width: 80px;
+    height: 80px;
+  }
+
+  .product-item {
+    grid-template-columns: 80px 1fr;
+    padding: 12px;
+  }
+
+  .product-name {
+    font-size: 0.85rem;
+  }
+
+  .btn-tiktok {
+    font-size: 0.7rem;
+    padding: 6px 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .outfit-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
